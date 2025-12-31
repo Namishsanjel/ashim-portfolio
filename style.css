@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #222;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 60px;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #4CAF50;
+}
+
+nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #222;
+  position: relative;
+  font-weight: 400;
+}
+
+/* Hover underline animation */
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -6px;
+  background: #4CAF50;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 80px 60px;
+  gap: 60px;
+}
+
+/* VIDEO CARD */
+.video-card {
+  width: 380px;
+  height: 220px;
+  background: #000;
+  border-radius: 16px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.video-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(76, 175, 80, 0.25);
+}
+
+.play-circle {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px dashed #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 28px;
+  animation: rotate 8s linear infinite;
+}
+
+.video-text {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* INTRO TEXT */
+.intro h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.intro p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+/* ANIMATION */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+
+  .video-card {
+    width: 100%;
+  }
+
+  nav a {
+    margin-left: 15px;
+  }
+}
